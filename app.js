@@ -74,7 +74,7 @@
     const time = entry.time
       ? `<time class="group-time" datetime="${esc(entry.time)}">${esc(formatTime(entry.time))}</time>`
       : '<span class="group-time is-tbc">TBC</span>';
-    return `<li class="group-entry">${time}<div class="group-entry-body">` +
+    return `<li class="group-entry group-entry-${entry.type}">${time}<div class="group-entry-body">` +
       `<h4 class="group-entry-title">${esc(entry.title)}</h4>` +
       `${entry.detail ? `<p class="group-entry-detail">${esc(entry.detail)}</p>` : ""}</div></li>`;
   }

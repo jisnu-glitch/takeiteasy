@@ -15,7 +15,7 @@
   <header class="appbar">
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">CS</span>
-      <span class="brand-text">Call Sheet<small>Shoot day, sorted.</small></span>
+      <span class="brand-text">Call Sheet<small>Shoot day planner</small></span>
     </div>
     <div class="appbar-actions">
       <span class="view-badge" id="viewBadge" hidden>View only</span>
@@ -30,7 +30,7 @@
       <div class="panel-head">
         <p class="kicker">Editor</p>
         <h2 id="editorTitle">Plan the day</h2>
-        <p class="panel-intro">Everything saves in this browser as you type.</p>
+        <p class="panel-intro">Saved in this browser as you type.</p>
       </div>
 
       <form class="shoot-form" id="shootForm">
@@ -117,7 +117,6 @@
       <header class="sheet-head">
         <div class="sheet-topline">
           <span class="sheet-kicker">Call sheet</span>
-          <span class="sheet-stamp">Shoot day</span>
         </div>
         <h1 id="sheetTitle">Shoot day</h1>
         <p class="sheet-date" id="sheetDate">Date TBC</p>
@@ -135,13 +134,12 @@
 
       <div class="sheet-body">
         <div class="sheet-list-head">
-          <h2>Day at a glance</h2>
+          <h2>Scenes and cast</h2>
           <span id="entryCount">Nothing scheduled</span>
         </div>
         <div class="sheet-columns" id="sheetColumns">
           <section class="sheet-card sheet-card-scenes" aria-labelledby="sheetScenesTitle">
             <header class="sheet-card-head">
-              <span class="tag tag-scene">Scene</span>
               <h3 id="sheetScenesTitle">Scenes</h3>
               <span class="sheet-card-count" id="sheetSceneCount">0</span>
             </header>
@@ -151,7 +149,6 @@
 
           <section class="sheet-card sheet-card-cast" aria-labelledby="sheetCastTitle">
             <header class="sheet-card-head">
-              <span class="tag tag-cast">Cast</span>
               <h3 id="sheetCastTitle">Cast</h3>
               <span class="sheet-card-count" id="sheetCastCount">0</span>
             </header>
@@ -160,14 +157,14 @@
           </section>
         </div>
         <div class="empty" id="emptySheet">
-          <strong>The day starts here.</strong>
-          <span>Add your shoot details and the scenes and cast will build themselves.</span>
+          <strong>Nothing scheduled yet.</strong>
+          <span>Add a scene or cast member to start building the day.</span>
         </div>
       </div>
 
       <footer class="sheet-foot">
-        <span>Running order</span>
-        <span>Call Sheet</span>
+        <span>Shoot day</span>
+        <span>Call sheet</span>
       </footer>
     </article>
   </main>
