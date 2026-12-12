@@ -138,10 +138,30 @@
           <h2>Day at a glance</h2>
           <span id="entryCount">Nothing scheduled</span>
         </div>
-        <ol class="sheet-list" id="sheetList"></ol>
+        <div class="sheet-columns" id="sheetColumns">
+          <section class="sheet-card sheet-card-scenes" aria-labelledby="sheetScenesTitle">
+            <header class="sheet-card-head">
+              <span class="tag tag-scene">Scene</span>
+              <h3 id="sheetScenesTitle">Scenes</h3>
+              <span class="sheet-card-count" id="sheetSceneCount">0</span>
+            </header>
+            <ol class="sheet-card-list" id="sheetSceneList"></ol>
+            <p class="sheet-card-empty" id="sheetSceneEmpty">No scenes yet.</p>
+          </section>
+
+          <section class="sheet-card sheet-card-cast" aria-labelledby="sheetCastTitle">
+            <header class="sheet-card-head">
+              <span class="tag tag-cast">Cast</span>
+              <h3 id="sheetCastTitle">Cast</h3>
+              <span class="sheet-card-count" id="sheetCastCount">0</span>
+            </header>
+            <ol class="sheet-card-list" id="sheetCastList"></ol>
+            <p class="sheet-card-empty" id="sheetCastEmpty">No cast yet.</p>
+          </section>
+        </div>
         <div class="empty" id="emptySheet">
           <strong>The day starts here.</strong>
-          <span>Add your shoot details and the running order will build itself.</span>
+          <span>Add your shoot details and the scenes and cast will build themselves.</span>
         </div>
       </div>
 

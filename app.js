@@ -1,9 +1,10 @@
 (function () {
   "use strict";
-  const { normTime, parseScenes, buildEntries, formatTime, formatDate, sanitizeState, newId, encodeState, decodeState } = window.CallSheetCore;
+  const { normTime, parseScenes, buildGroups, formatTime, formatDate, sanitizeState, newId, encodeState, decodeState } = window.CallSheetCore;
   const KEY = "callsheet.v1";
   const els = Object.fromEntries(
-    ("editor editBtn shareBtn printBtn viewBadge sheetDate sheetLocation sheetCall sheetList entryCount emptySheet " +
+    ("editor editBtn shareBtn printBtn viewBadge sheetDate sheetLocation sheetCall entryCount emptySheet " +
+      "sheetColumns sheetSceneList sheetCastList sheetSceneCount sheetCastCount sheetSceneEmpty sheetCastEmpty " +
       "shootDate shootLocation shootCall sceneForm sceneNumber sceneDescription sceneTime sceneList sceneCount " +
       "castForm castName castCharacter castTime castList castCount pasteScenes importBtn toast")
       .split(" ")
@@ -69,24 +70,35 @@
     els.castCount.textContent = state.cast.length;
   }
 
-  function entryRow(entry) {
+  function groupRow(entry) {
     const time = entry.time
-      ? `<time class="entry-time" datetime="${esc(entry.time)}">${esc(formatTime(entry.time))}</time>`
-      : '<span class="entry-time is-tbc">TBC</span>';
-    return `<li class="entry entry-${entry.type}">${time}<div class="entry-body"><div class="entry-top">` +
-      `<span class="tag tag-${entry.type}">${esc(entry.tag)}</span><h3 class="entry-title">${esc(entry.title)}</h3></div>` +
-      `${entry.detail ? `<p class="entry-detail">${esc(entry.detail)}</p>` : ""}</div></li>`;
+      ? `<time class="group-time" datetime="${esc(entry.time)}">${esc(formatTime(entry.time))}</time>`
+      : '<span class="group-time is-tbc">TBC</span>';
+    return `<li class="group-entry">${time}<div class="group-entry-body">` +
+      `<h4 class="group-entry-title">${esc(entry.title)}</h4>` +
+      `${entry.detail ? `<p class="group-entry-detail">${esc(entry.detail)}</p>` : ""}</div></li>`;
+  }
+
+  function fillGroup(list, empty, count, entries) {
+    list.innerHTML = entries.map(groupRow).join("");
+    list.hidden = !entries.length;
+    empty.hidden = Boolean(entries.length);
+    count.textContent = entries.length;
   }
 
   function renderSheet() {
-    const filled = hasContent(state), entries = buildEntries(state);
+    const filled = hasContent(state), groups = buildGroups(state);
     els.sheetDate.textContent = formatDate(state.shoot.date);
     els.sheetLocation.textContent = state.shoot.location || "Location TBC";
     els.sheetCall.textContent = state.shoot.callTime ? formatTime(state.shoot.callTime) : "TBC";
-    els.sheetList.innerHTML = filled ? entries.map(entryRow).join("") : "";
-    els.sheetList.hidden = !filled;
+    els.sheetColumns.hidden = !filled;
     els.emptySheet.hidden = filled;
-    els.entryCount.textContent = filled ? `${entries.length} ${entries.length === 1 ? "entry" : "entries"}` : "Nothing scheduled";
+    fillGroup(els.sheetSceneList, els.sheetSceneEmpty, els.sheetSceneCount, groups.scenes);
+    fillGroup(els.sheetCastList, els.sheetCastEmpty, els.sheetCastCount, groups.cast);
+    const parts = [];
+    if (groups.scenes.length) parts.push(`${groups.scenes.length} scene${groups.scenes.length === 1 ? "" : "s"}`);
+    if (groups.cast.length) parts.push(`${groups.cast.length} cast`);
+    els.entryCount.textContent = filled ? parts.join(" · ") || "Details only" : "Nothing scheduled";
   }
 
   function refresh() {

@@ -5,6 +5,7 @@ const {
   normTime,
   parseScenes,
   sortEntries,
+  buildGroups,
   buildEntries,
   sanitizeState,
   encodeState,
@@ -109,6 +110,27 @@ test("buildEntries merges general call, scenes and cast in time order", () => {
     entries.map((entry) => entry.time),
     ["07:00", "08:15", "09:30", ""]
   );
+});
+
+test("buildGroups keeps scenes and cast separate, each sorted chronologically", () => {
+  const state = sanitizeState({
+    shoot: { date: "2026-12-12", location: "Stage 4", callTime: "7am" },
+    scenes: [
+      { id: "scene-a", number: "13", description: "Rooftop", time: "11:15am" },
+      { id: "scene-b", number: "12", description: "Kitchen", time: "9:30am" },
+      { id: "scene-c", number: "14", description: "Night exterior", time: "" },
+    ],
+    cast: [
+      { id: "cast-a", name: "Nadia Bell", character: "Witness", time: "" },
+      { id: "cast-b", name: "Mara Voss", character: "Lin", time: "8am" },
+    ],
+  });
+
+  const groups = buildGroups(state);
+  assert.deepEqual(groups.scenes.map((entry) => entry.title), ["Scene 12", "Scene 13", "Scene 14"]);
+  assert.deepEqual(groups.cast.map((entry) => entry.title), ["Mara Voss", "Nadia Bell"]);
+  assert.deepEqual(groups.scenes.map((entry) => entry.time), ["09:30", "11:15", ""]);
+  assert.deepEqual(groups.cast.map((entry) => entry.time), ["08:00", ""]);
 });
 
 test("sanitizeState checks types, ignores unknown fields and keeps valid ids", () => {

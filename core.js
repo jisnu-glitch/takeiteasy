@@ -87,12 +87,19 @@
     return prefix + "-" + Date.now().toString(36) + "-" + (++idSeq).toString(36);
   }
 
+  function buildGroups(state) {
+    const s = state || emptyState();
+    return {
+      scenes: sortEntries(s.scenes.map((x) => ({ id: "scene-" + x.id, type: "scene", title: "Scene " + x.number, detail: x.description, time: x.time }))),
+      cast: sortEntries(s.cast.map((x) => ({ id: "cast-" + x.id, type: "cast", title: x.name, detail: x.character ? "as " + x.character : "", time: x.time }))),
+    };
+  }
+
   function buildEntries(state) {
     const s = state || emptyState();
+    const groups = buildGroups(s);
     const entries = [{ id: "general-call", type: "call", tag: "Call", title: "General call", detail: "All crew and cast", time: s.shoot.callTime }];
-    s.scenes.forEach((x) => entries.push({ id: "scene-" + x.id, type: "scene", tag: "Scene", title: "Scene " + x.number, detail: x.description, time: x.time }));
-    s.cast.forEach((x) => entries.push({ id: "cast-" + x.id, type: "cast", tag: "Cast", title: x.name, detail: x.character ? "as " + x.character : "", time: x.time }));
-    return sortEntries(entries);
+    return sortEntries(entries.concat(groups.scenes, groups.cast));
   }
 
   // Builds a fresh object so unknown or malformed hash fields never reach the UI.
@@ -139,5 +146,5 @@
     } catch { return null; }
   }
 
-  return { normTime, formatTime, formatDate, parseScenes, sortEntries, buildEntries, sanitizeState, emptyState, newId, encodeState, decodeState };
+  return { normTime, formatTime, formatDate, parseScenes, sortEntries, buildGroups, buildEntries, sanitizeState, emptyState, newId, encodeState, decodeState };
 });

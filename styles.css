@@ -640,58 +640,120 @@ input[aria-invalid="true"] {
   font-size: 11px;
 }
 
-.sheet-list {
-  margin: 10px 0 0;
-  padding: 0;
-  border-top: 1px solid var(--line);
+.sheet-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.sheet-card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+}
+
+.sheet-card::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: var(--card-accent);
+}
+
+.sheet-card-scenes {
+  --card-accent: var(--scene);
+  --card-tint: var(--scene-soft);
+}
+
+.sheet-card-cast {
+  --card-accent: var(--cast);
+  --card-tint: var(--cast-soft);
+}
+
+.sheet-card-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--card-tint), transparent);
+}
+
+.sheet-card-head h3 {
+  flex: 1;
+  margin: 0;
+  font: 700 1.05rem/1.2 var(--display);
+  letter-spacing: -0.015em;
+}
+
+.sheet-card-count {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--muted);
+  font: 700 9.5px/1 var(--mono);
+}
+
+.sheet-card-list {
+  margin: 0;
+  padding: 2px 16px;
   list-style: none;
 }
 
-.entry {
+.group-entry {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
-  gap: 16px;
-  padding: 15px 0;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
 }
 
-.entry:last-child {
+.group-entry:last-child {
   border-bottom: 0;
 }
 
-.entry-time {
+.group-time {
   padding-top: 1px;
   color: var(--ink);
-  font: 700 13px/1.45 var(--mono);
+  font: 700 12px/1.45 var(--mono);
   white-space: nowrap;
 }
 
-.entry-time.is-tbc {
+.group-time.is-tbc {
   color: var(--muted);
   font-weight: 500;
 }
 
-.entry-title {
+.group-entry-title {
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 650;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
-.entry-top {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  flex-wrap: wrap;
-}
-
-.entry-detail {
+.group-entry-detail {
   margin: 3px 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.45;
   overflow-wrap: anywhere;
+}
+
+.sheet-card-empty {
+  margin: 0;
+  padding: 16px;
+  border-top: 1px solid transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  text-align: center;
 }
 
 .tag {
@@ -877,14 +939,14 @@ input[aria-invalid="true"] {
     padding: 20px;
   }
 
-  .entry {
-    grid-template-columns: 72px minmax(0, 1fr);
+  .sheet-columns {
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
-    padding: 14px 0;
   }
 
-  .entry-time {
-    font-size: 12px;
+  .group-entry {
+    grid-template-columns: 68px minmax(0, 1fr);
+    padding: 12px 0;
   }
 
   .sheet-foot {
@@ -954,15 +1016,19 @@ input[aria-invalid="true"] {
   .sheet-meta dd,
   .sheet-list-head h2,
   .sheet-list-head span,
-  .entry-time,
-  .entry-title,
-  .entry-detail,
+  .sheet-card-head h3,
+  .sheet-card-count,
+  .group-time,
+  .group-entry-title,
+  .group-entry-detail,
+  .sheet-card-empty,
   .sheet-foot {
     color: #000 !important;
   }
 
   .sheet-stamp,
-  .tag {
+  .tag,
+  .sheet-card-count {
     border: 1px solid #000;
   }
 
@@ -978,13 +1044,34 @@ input[aria-invalid="true"] {
     padding: 20px 0;
   }
 
+  .sheet-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .sheet-card {
+    border: 1px solid #000;
+    border-radius: 0;
+    background: #fff;
+  }
+
+  .sheet-card::before {
+    display: none;
+  }
+
+  .sheet-card-head {
+    border-bottom: 1px solid #000;
+    background: #fff !important;
+  }
+
   .sheet-meta,
-  .sheet-list,
-  .entry {
+  .sheet-card-head,
+  .group-entry {
     border-color: #999;
   }
 
-  .entry {
+  .group-entry {
     break-inside: avoid;
     page-break-inside: avoid;
   }

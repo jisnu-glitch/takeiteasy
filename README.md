@@ -8,7 +8,8 @@ The app is plain HTML, CSS and JavaScript. There is no build step, backend or da
 
 - Capture the shoot date, location and general call time.
 - Add and delete scenes and cast members.
-- See one merged running order: general call, scenes and cast, sorted by time. Untimed entries go last.
+- See Scenes and Cast as two independent sections, each sorted chronologically. Untimed entries go last.
+- Print or save the same two-section layout as a clean black-and-white sheet.
 - Paste a scene list such as `12 | Kitchen argument | 9:30am` (pipes, tabs or commas).
 - Share the whole sheet as a URL, with no server involved.
 - Open shared links in read-only viewer mode.
