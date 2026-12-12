@@ -14,7 +14,7 @@ The app is plain HTML, CSS and JavaScript. There is no build step, backend or da
 - Share the whole sheet as a URL, with no server involved.
 - Open shared links in read-only viewer mode.
 - Print a clean black-and-white sheet.
-- Use dark mode automatically when the operating system prefers it.
+- Use a clean white-and-yellow theme in the browser and in print.
 
 ## Files
 

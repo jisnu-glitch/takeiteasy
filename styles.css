@@ -1,40 +1,21 @@
 :root {
-  --bg: #f4f1e8;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-soft: #faf8f1;
-  --ink: #191711;
-  --muted: #706958;
-  --line: #e3ddcc;
-  --line-strong: #cec5af;
-  --yellow: #f2c84b;
-  --yellow-strong: #e4b72f;
-  --yellow-soft: #fff4c7;
-  --yellow-ink: #5f4a00;
+  --surface-soft: #fffdf4;
+  --ink: #171717;
+  --muted: #6d6960;
+  --line: #e6e6e6;
+  --line-strong: #d1d1d1;
+  --yellow: #f5c518;
+  --yellow-strong: #e5b400;
+  --yellow-soft: #fff6cc;
+  --yellow-ink: #5c4700;
   --danger: #a23d2c;
   --danger-soft: #fbece8;
   --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
   --radius: 10px;
   color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #171612;
-    --surface: #201f1a;
-    --surface-soft: #26251f;
-    --ink: #f5f0e3;
-    --muted: #aba38f;
-    --line: #37342b;
-    --line-strong: #4f4a3d;
-    --yellow: #f2c84b;
-    --yellow-strong: #f7d568;
-    --yellow-soft: #3a3116;
-    --yellow-ink: #f4d87d;
-    --danger: #ef9a8c;
-    --danger-soft: #3c2622;
-    color-scheme: dark;
-  }
 }
 
 * {
@@ -228,6 +209,7 @@ body:not(.editing) .appbar {
 .panel {
   padding: 22px;
   border: 1px solid var(--line);
+  border-top: 3px solid var(--yellow);
   border-radius: var(--radius);
   background: var(--surface);
 }
