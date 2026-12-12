@@ -3,14 +3,14 @@
   const { normTime, parseScenes, buildGroups, formatTime, formatDate, sanitizeState, newId, encodeState, decodeState } = window.CallSheetCore;
   const KEY = "callsheet.v1";
   const els = Object.fromEntries(
-    ("editor editBtn shareBtn printBtn viewBadge sheetTitle sheetDate sheetLocation sheetCall entryCount emptySheet " +
+    ("editor editBtn shareBtn previewBtn printBtn viewBadge sheetTitle sheetDate sheetLocation sheetCall entryCount emptySheet " +
       "sheetColumns sheetSceneList sheetCastList sheetSceneCount sheetCastCount sheetSceneEmpty sheetCastEmpty " +
       "shootTitle shootDate shootLocation shootCall sceneForm sceneNumber sceneDescription sceneTime sceneList sceneCount " +
       "castForm castName castCharacter castTime castList castCount pasteScenes importBtn toast")
       .split(" ")
       .map((id) => [id, document.getElementById(id)])
   );
-  let state, viewer = false, editing = false, toastTimer;
+  let state, viewer = false, editing = false, pdfPreview = false, toastTimer;
 
   const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ESCAPES[c]);
@@ -49,12 +49,22 @@
   }
 
   function setEditing(next) {
-    if (viewer) return;
+    if (viewer || pdfPreview) return;
     editing = next;
     els.editor.hidden = !next;
     els.editBtn.textContent = next ? "Done" : "Edit";
     els.editBtn.setAttribute("aria-expanded", String(next));
     document.body.classList.toggle("editing", next);
+  }
+
+  function setPdfPreview(next) {
+    pdfPreview = next;
+    document.body.classList.toggle("pdf-preview", next);
+    els.editor.hidden = next || viewer || !editing;
+    els.editBtn.hidden = next || viewer;
+    els.shareBtn.hidden = next || viewer;
+    els.previewBtn.textContent = next ? "Back to sheet" : "PDF preview";
+    els.previewBtn.setAttribute("aria-pressed", String(next));
   }
 
   function syncForm() {
@@ -205,9 +215,12 @@
     window.addEventListener("hashchange", () => { if (location.hash.startsWith("#s=")) location.reload(); });
     els.editBtn.onclick = () => setEditing(!editing);
     els.shareBtn.onclick = share;
+    els.previewBtn.onclick = () => setPdfPreview(!pdfPreview);
     els.printBtn.onclick = () => window.print();
     els.shootTitle.oninput = () => { state.shoot.productionTitle = clip(els.shootTitle.value, 120); save(); renderSheet(); };
-    els.shootDate.oninput = () => { state.shoot.date = els.shootDate.value; save(); renderSheet(); };
+    const updateShootDate = () => { state.shoot.date = els.shootDate.value; save(); renderSheet(); };
+    els.shootDate.oninput = updateShootDate;
+    els.shootDate.onchange = updateShootDate;
     els.shootLocation.oninput = () => { state.shoot.location = clip(els.shootLocation.value, 120); save(); renderSheet(); };
     els.shootCall.oninput = () => {
       const time = normTime(els.shootCall.value);

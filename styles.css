@@ -211,6 +211,19 @@ body:not(.editing) .appbar {
   max-width: 860px;
 }
 
+body.pdf-preview .appbar,
+body.pdf-preview .layout {
+  max-width: 860px;
+}
+
+body.pdf-preview .layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body.pdf-preview .editor {
+  display: none !important;
+}
+
 /* Editor */
 .panel {
   padding: 22px;
@@ -276,6 +289,8 @@ body:not(.editing) .appbar {
 input,
 textarea {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 44px;
   padding: 9px 11px;
   border: 1px solid var(--line-strong);
@@ -285,6 +300,11 @@ textarea {
   font-size: 13.5px;
   line-height: 1.4;
   transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+input[type="date"] {
+  min-width: 0;
+  padding-right: 8px;
 }
 
 input::placeholder,
