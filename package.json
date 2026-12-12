@@ -1,0 +1,10 @@
+{
+  "name": "call-sheet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A tiny static call sheet for a film shoot.",
+  "scripts": {
+    "test": "node --test",
+    "start": "python -m http.server 4173"
+  }
+}

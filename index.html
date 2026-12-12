@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Call Sheet</title>
+  <meta name="description" content="A tiny, private call sheet for a film shoot.">
+  <meta name="theme-color" content="#efe9de" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171713" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="editing">
+  <a class="skip-link" href="#sheet">Skip to call sheet</a>
+
+  <header class="appbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">CS</span>
+      <span class="brand-text">Call Sheet<small>Shoot day, sorted.</small></span>
+    </div>
+    <div class="appbar-actions">
+      <span class="view-badge" id="viewBadge" hidden>View only</span>
+      <button class="btn btn-quiet" id="editBtn" type="button" aria-controls="editor" aria-expanded="true">Done</button>
+      <button class="btn btn-primary" id="shareBtn" type="button">Share link</button>
+      <button class="btn btn-quiet" id="printBtn" type="button">Print</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel editor" id="editor" aria-labelledby="editorTitle">
+      <div class="panel-head">
+        <p class="kicker">Editor</p>
+        <h2 id="editorTitle">Plan the day</h2>
+        <p class="panel-intro">Everything saves in this browser as you type.</p>
+      </div>
+
+      <form class="shoot-form" id="shootForm">
+        <div class="field-grid">
+          <div class="field">
+            <label for="shootDate">Shoot date</label>
+            <input id="shootDate" name="date" type="date" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="shootCall">General call</label>
+            <input id="shootCall" name="callTime" type="text" maxlength="12" placeholder="8:00am"
+              autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field field-wide">
+            <label for="shootLocation">Location</label>
+            <input id="shootLocation" name="location" type="text" maxlength="120"
+              placeholder="Unit base, address or stage" autocomplete="off">
+          </div>
+        </div>
+      </form>
+
+      <section class="editor-block" aria-labelledby="scenesTitle">
+        <div class="block-head">
+          <h3 id="scenesTitle">Scenes</h3>
+          <span class="count" id="sceneCount" aria-label="Scene count">0</span>
+        </div>
+        <form class="add-form" id="sceneForm">
+          <div class="field">
+            <label for="sceneNumber">Scene no.</label>
+            <input id="sceneNumber" type="text" maxlength="24" placeholder="12" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sceneTime">Time</label>
+            <input id="sceneTime" type="text" maxlength="12" placeholder="9:30am"
+              autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field field-wide">
+            <label for="sceneDescription">Short description</label>
+            <input id="sceneDescription" type="text" maxlength="160" placeholder="Kitchen argument"
+              autocomplete="off">
+          </div>
+          <button class="btn btn-add" type="submit">Add scene</button>
+        </form>
+        <ul class="edit-list" id="sceneList"></ul>
+      </section>
+
+      <section class="editor-block" aria-labelledby="castTitle">
+        <div class="block-head">
+          <h3 id="castTitle">Cast</h3>
+          <span class="count" id="castCount" aria-label="Cast count">0</span>
+        </div>
+        <form class="add-form" id="castForm">
+          <div class="field">
+            <label for="castName">Name</label>
+            <input id="castName" type="text" maxlength="80" placeholder="Mara Voss" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="castTime">Call time</label>
+            <input id="castTime" type="text" maxlength="12" placeholder="10:00am"
+              autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field field-wide">
+            <label for="castCharacter">Character</label>
+            <input id="castCharacter" type="text" maxlength="80" placeholder="Detective Lin"
+              autocomplete="off">
+          </div>
+          <button class="btn btn-add" type="submit">Add cast member</button>
+        </form>
+        <ul class="edit-list" id="castList"></ul>
+      </section>
+
+      <details class="importer">
+        <summary>Paste a scene list</summary>
+        <p class="import-help">One scene per line. Pipes, tabs or commas work:
+          <code>12 | Kitchen argument | 9:30am</code>
+        </p>
+        <label for="pasteScenes">Scene lines</label>
+        <textarea id="pasteScenes" rows="4" placeholder="12 | Kitchen argument | 9:30am&#10;13 | Rooftop | 11:15am"></textarea>
+        <button class="btn btn-add" id="importBtn" type="button">Import scenes</button>
+      </details>
+    </section>
+
+    <article class="sheet" id="sheet" aria-labelledby="sheetTitle">
+      <header class="sheet-head">
+        <div class="sheet-topline">
+          <span class="sheet-kicker">Call sheet</span>
+          <span class="sheet-stamp">Shoot day</span>
+        </div>
+        <h1 id="sheetTitle">Shoot day</h1>
+        <p class="sheet-date" id="sheetDate">Date TBC</p>
+        <dl class="sheet-meta">
+          <div>
+            <dt>Location</dt>
+            <dd id="sheetLocation">Location TBC</dd>
+          </div>
+          <div>
+            <dt>General call</dt>
+            <dd id="sheetCall">TBC</dd>
+          </div>
+        </dl>
+      </header>
+
+      <div class="sheet-body">
+        <div class="sheet-list-head">
+          <h2>Day at a glance</h2>
+          <span id="entryCount">Nothing scheduled</span>
+        </div>
+        <ol class="sheet-list" id="sheetList"></ol>
+        <div class="empty" id="emptySheet">
+          <strong>The day starts here.</strong>
+          <span>Add your shoot details and the running order will build itself.</span>
+        </div>
+      </div>
+
+      <footer class="sheet-foot">
+        <span>Running order</span>
+        <span>Call Sheet</span>
+      </footer>
+    </article>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
