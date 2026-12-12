@@ -207,7 +207,9 @@
     els.shareBtn.onclick = share;
     els.printBtn.onclick = () => window.print();
     els.shootTitle.oninput = () => { state.shoot.productionTitle = clip(els.shootTitle.value, 120); save(); renderSheet(); };
-    els.shootDate.oninput = () => { state.shoot.date = els.shootDate.value; save(); renderSheet(); };
+    const updateShootDate = () => { state.shoot.date = els.shootDate.value; save(); renderSheet(); };
+    els.shootDate.oninput = updateShootDate;
+    els.shootDate.onchange = updateShootDate;
     els.shootLocation.oninput = () => { state.shoot.location = clip(els.shootLocation.value, 120); save(); renderSheet(); };
     els.shootCall.oninput = () => {
       const time = normTime(els.shootCall.value);

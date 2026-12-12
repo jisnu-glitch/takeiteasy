@@ -259,6 +259,7 @@ body:not(.editing) .appbar {
   flex-direction: column;
   gap: 6px;
   min-width: 0;
+  width: 100%;
 }
 
 .field-wide {
@@ -285,6 +286,26 @@ textarea {
   font-size: 13.5px;
   line-height: 1.4;
   transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+input[type="date"] {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding-right: 8px;
+}
+
+input[type="date"]::-webkit-datetime-edit,
+input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+  min-width: 0;
+  max-width: 100%;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  flex: 0 0 auto;
+  margin-left: 4px;
 }
 
 input::placeholder,
