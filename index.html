@@ -3,178 +3,205 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Call Sheet</title>
-  <meta name="description" content="A tiny, private call sheet for a film shoot.">
-  <meta name="theme-color" content="#efe9de" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#171713" media="(prefers-color-scheme: dark)">
+  <title>takeiteasy — Call sheet planner</title>
+  <meta name="description" content="A calmer way to build and share a film call sheet.">
+  <meta name="theme-color" content="#ff735f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="editing">
-  <a class="skip-link" href="#sheet">Skip to call sheet</a>
-
-  <header class="appbar">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true">CS</span>
-      <span class="brand-text">Call Sheet<small>Shoot day planner</small></span>
-    </div>
-    <div class="appbar-actions">
-      <span class="view-badge" id="viewBadge" hidden>View only</span>
-      <button class="btn btn-quiet" id="editBtn" type="button" aria-controls="editor" aria-expanded="true">Done</button>
-      <button class="btn btn-primary" id="shareBtn" type="button">Share link</button>
-      <button class="btn btn-quiet" id="printBtn" type="button">Print</button>
-    </div>
-  </header>
-
-  <main class="layout">
-    <section class="panel editor" id="editor" aria-labelledby="editorTitle">
-      <div class="panel-head">
-        <p class="kicker">Editor</p>
-        <h2 id="editorTitle">Plan the day</h2>
-        <p class="panel-intro">Saved in this browser as you type.</p>
+  <div class="splash-screen" id="splashScreen" role="status" aria-label="Loading takeiteasy">
+    <div class="splash-inner">
+      <div class="splash-logo" aria-hidden="true">
+        <img src="assets/takeiteasy-logo.png" alt="">
       </div>
+      <div class="splash-wordmark">takeiteasy</div>
+      <p>Make shoot days feel lighter.</p>
+      <div class="splash-loader" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
 
-      <form class="shoot-form" id="shootForm">
-        <div class="field-grid">
-          <div class="field field-wide">
-            <label for="shootTitle">Movie / Production Title</label>
-            <input id="shootTitle" name="productionTitle" type="text" maxlength="120"
-              placeholder="The Last Take" autocomplete="off" required aria-required="true">
-          </div>
-          <div class="field">
-            <label for="shootDate">Shoot date</label>
-            <input id="shootDate" name="date" type="date" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="shootCall">General call</label>
-            <input id="shootCall" name="callTime" type="text" maxlength="12" placeholder="8:00am"
-              autocomplete="off" spellcheck="false">
-          </div>
-          <div class="field field-wide">
-            <label for="shootLocation">Location</label>
-            <input id="shootLocation" name="location" type="text" maxlength="120"
-              placeholder="Unit base, address or stage" autocomplete="off">
-          </div>
-        </div>
-      </form>
+  <div id="appShell" hidden>
+    <a class="skip-link" href="#sheet">Skip to call sheet</a>
 
-      <section class="editor-block" aria-labelledby="scenesTitle">
-        <div class="block-head">
-          <h3 id="scenesTitle">Scenes</h3>
-          <span class="count" id="sceneCount" aria-label="Scene count">0</span>
+    <header class="appbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/takeiteasy-logo.png" alt=""></span>
+        <span class="brand-text">takeiteasy<small>Make shoot days feel lighter.</small></span>
+      </div>
+      <div class="appbar-actions">
+        <span class="view-badge" id="viewBadge" hidden>View only</span>
+        <button class="btn btn-quiet" id="editBtn" type="button" aria-controls="editor" aria-expanded="true">Done</button>
+        <button class="btn btn-primary" id="shareBtn" type="button">Share link</button>
+        <button class="btn btn-quiet" id="printBtn" type="button">Print / PDF</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel editor" id="editor" aria-labelledby="editorTitle">
+        <div class="panel-head">
+          <p class="kicker">Shoot details</p>
+          <h2 id="editorTitle">Set the scene</h2>
+          <p class="panel-intro">A calm place to get the day on paper. Changes save automatically.</p>
         </div>
-        <form class="add-form" id="sceneForm">
-          <div class="field">
-            <label for="sceneNumber">Scene no.</label>
-            <input id="sceneNumber" type="text" maxlength="24" placeholder="12" autocomplete="off">
+
+        <form class="shoot-form" id="shootForm">
+          <div class="field-grid">
+            <div class="field field-wide field-featured">
+              <label for="shootTitle">Movie / production title <span class="required-mark" aria-hidden="true">*</span></label>
+              <input id="shootTitle" name="productionTitle" type="text" maxlength="120"
+                placeholder="The Last Take" autocomplete="off" required aria-required="true"
+                aria-describedby="shootTitleHint">
+              <p class="field-hint" id="shootTitleHint">This appears at the top of your shared and printed call sheet.</p>
+            </div>
+            <div class="field">
+              <label for="shootDate">Shoot date</label>
+              <input id="shootDate" name="date" type="date" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="shootCall">Crew call time</label>
+              <input id="shootCall" name="callTime" type="text" maxlength="12" placeholder="8:00am"
+                autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field field-wide">
+              <label for="shootLocation">Primary location</label>
+              <input id="shootLocation" name="location" type="text" maxlength="120"
+                placeholder="Unit base, address or stage" autocomplete="off">
+            </div>
           </div>
-          <div class="field">
-            <label for="sceneTime">Time</label>
-            <input id="sceneTime" type="text" maxlength="12" placeholder="9:30am"
-              autocomplete="off" spellcheck="false">
-          </div>
-          <div class="field field-wide">
-            <label for="sceneDescription">Short description</label>
-            <input id="sceneDescription" type="text" maxlength="160" placeholder="Kitchen argument"
-              autocomplete="off">
-          </div>
-          <button class="btn btn-add" type="submit">Add scene</button>
         </form>
-        <ul class="edit-list" id="sceneList"></ul>
+
+        <section class="editor-block" aria-labelledby="scenesTitle">
+          <div class="block-head">
+            <div>
+              <p class="block-kicker">Schedule</p>
+              <h3 id="scenesTitle">Scenes</h3>
+            </div>
+            <span class="count" id="sceneCount" aria-label="Scene count">0</span>
+          </div>
+          <form class="add-form" id="sceneForm">
+            <div class="field">
+              <label for="sceneNumber">Scene number</label>
+              <input id="sceneNumber" type="text" maxlength="24" placeholder="12" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="sceneTime">Scene start</label>
+              <input id="sceneTime" type="text" maxlength="12" placeholder="9:30am"
+                autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field field-wide">
+              <label for="sceneDescription">Scene description</label>
+              <input id="sceneDescription" type="text" maxlength="160" placeholder="Kitchen argument"
+                autocomplete="off">
+            </div>
+            <button class="btn btn-add" type="submit">Add scene</button>
+          </form>
+          <ul class="edit-list" id="sceneList"></ul>
+        </section>
+
+        <section class="editor-block" aria-labelledby="castTitle">
+          <div class="block-head">
+            <div>
+              <p class="block-kicker">People</p>
+              <h3 id="castTitle">Cast</h3>
+            </div>
+            <span class="count" id="castCount" aria-label="Cast count">0</span>
+          </div>
+          <form class="add-form" id="castForm">
+            <div class="field">
+              <label for="castName">Cast member</label>
+              <input id="castName" type="text" maxlength="80" placeholder="Mara Voss" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="castTime">Cast call time</label>
+              <input id="castTime" type="text" maxlength="12" placeholder="10:00am"
+                autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field field-wide">
+              <label for="castCharacter">Character</label>
+              <input id="castCharacter" type="text" maxlength="80" placeholder="Detective Lin"
+                autocomplete="off">
+            </div>
+            <button class="btn btn-add" type="submit">Add cast member</button>
+          </form>
+          <ul class="edit-list" id="castList"></ul>
+        </section>
+
+        <details class="importer">
+          <summary>Bulk import scenes</summary>
+          <p class="import-help">One scene per line. Pipes, tabs or commas work:
+            <code>12 | Kitchen argument | 9:30am</code>
+          </p>
+          <label for="pasteScenes">Scene lines</label>
+          <textarea id="pasteScenes" rows="4" placeholder="12 | Kitchen argument | 9:30am&#10;13 | Rooftop | 11:15am"></textarea>
+          <button class="btn btn-add" id="importBtn" type="button">Import scenes</button>
+        </details>
       </section>
 
-      <section class="editor-block" aria-labelledby="castTitle">
-        <div class="block-head">
-          <h3 id="castTitle">Cast</h3>
-          <span class="count" id="castCount" aria-label="Cast count">0</span>
-        </div>
-        <form class="add-form" id="castForm">
-          <div class="field">
-            <label for="castName">Name</label>
-            <input id="castName" type="text" maxlength="80" placeholder="Mara Voss" autocomplete="off">
+      <article class="sheet" id="sheet" aria-labelledby="sheetTitle">
+        <header class="sheet-head">
+          <div class="sheet-topline">
+            <span class="sheet-kicker">Call sheet · shoot day</span>
+            <div class="sheet-brand" aria-label="takeiteasy">
+              <span class="sheet-brand-mark" aria-hidden="true"><img src="assets/takeiteasy-logo.png" alt=""></span>
+              <strong>takeiteasy</strong>
+            </div>
           </div>
-          <div class="field">
-            <label for="castTime">Call time</label>
-            <input id="castTime" type="text" maxlength="12" placeholder="10:00am"
-              autocomplete="off" spellcheck="false">
+          <h1 id="sheetTitle">Shoot day</h1>
+          <p class="sheet-date" id="sheetDate">Date TBC</p>
+          <dl class="sheet-meta">
+            <div>
+              <dt>Primary location</dt>
+              <dd id="sheetLocation">Location TBC</dd>
+            </div>
+            <div>
+              <dt>Crew call</dt>
+              <dd id="sheetCall">TBC</dd>
+            </div>
+          </dl>
+        </header>
+
+        <div class="sheet-body">
+          <div class="sheet-list-head">
+            <h2>Scenes and cast</h2>
+            <span id="entryCount">Nothing scheduled</span>
           </div>
-          <div class="field field-wide">
-            <label for="castCharacter">Character</label>
-            <input id="castCharacter" type="text" maxlength="80" placeholder="Detective Lin"
-              autocomplete="off">
+          <div class="sheet-columns" id="sheetColumns">
+            <section class="sheet-card sheet-card-scenes" aria-labelledby="sheetScenesTitle">
+              <header class="sheet-card-head">
+                <h3 id="sheetScenesTitle">Scenes</h3>
+                <span class="sheet-card-count" id="sheetSceneCount">0</span>
+              </header>
+              <ol class="sheet-card-list" id="sheetSceneList"></ol>
+              <p class="sheet-card-empty" id="sheetSceneEmpty">No scenes yet.</p>
+            </section>
+
+            <section class="sheet-card sheet-card-cast" aria-labelledby="sheetCastTitle">
+              <header class="sheet-card-head">
+                <h3 id="sheetCastTitle">Cast</h3>
+                <span class="sheet-card-count" id="sheetCastCount">0</span>
+              </header>
+              <ol class="sheet-card-list" id="sheetCastList"></ol>
+              <p class="sheet-card-empty" id="sheetCastEmpty">No cast yet.</p>
+            </section>
           </div>
-          <button class="btn btn-add" type="submit">Add cast member</button>
-        </form>
-        <ul class="edit-list" id="castList"></ul>
-      </section>
-
-      <details class="importer">
-        <summary>Paste a scene list</summary>
-        <p class="import-help">One scene per line. Pipes, tabs or commas work:
-          <code>12 | Kitchen argument | 9:30am</code>
-        </p>
-        <label for="pasteScenes">Scene lines</label>
-        <textarea id="pasteScenes" rows="4" placeholder="12 | Kitchen argument | 9:30am&#10;13 | Rooftop | 11:15am"></textarea>
-        <button class="btn btn-add" id="importBtn" type="button">Import scenes</button>
-      </details>
-    </section>
-
-    <article class="sheet" id="sheet" aria-labelledby="sheetTitle">
-      <header class="sheet-head">
-        <div class="sheet-topline">
-          <span class="sheet-kicker">Call sheet</span>
-        </div>
-        <h1 id="sheetTitle">Shoot day</h1>
-        <p class="sheet-date" id="sheetDate">Date TBC</p>
-        <dl class="sheet-meta">
-          <div>
-            <dt>Location</dt>
-            <dd id="sheetLocation">Location TBC</dd>
+          <div class="empty" id="emptySheet">
+            <strong>Your day is still a blank page.</strong>
+            <span>Add a scene or cast member and the plan will take shape here.</span>
           </div>
-          <div>
-            <dt>General call</dt>
-            <dd id="sheetCall">TBC</dd>
-          </div>
-        </dl>
-      </header>
-
-      <div class="sheet-body">
-        <div class="sheet-list-head">
-          <h2>Scenes and cast</h2>
-          <span id="entryCount">Nothing scheduled</span>
         </div>
-        <div class="sheet-columns" id="sheetColumns">
-          <section class="sheet-card sheet-card-scenes" aria-labelledby="sheetScenesTitle">
-            <header class="sheet-card-head">
-              <h3 id="sheetScenesTitle">Scenes</h3>
-              <span class="sheet-card-count" id="sheetSceneCount">0</span>
-            </header>
-            <ol class="sheet-card-list" id="sheetSceneList"></ol>
-            <p class="sheet-card-empty" id="sheetSceneEmpty">No scenes yet.</p>
-          </section>
 
-          <section class="sheet-card sheet-card-cast" aria-labelledby="sheetCastTitle">
-            <header class="sheet-card-head">
-              <h3 id="sheetCastTitle">Cast</h3>
-              <span class="sheet-card-count" id="sheetCastCount">0</span>
-            </header>
-            <ol class="sheet-card-list" id="sheetCastList"></ol>
-            <p class="sheet-card-empty" id="sheetCastEmpty">No cast yet.</p>
-          </section>
-        </div>
-        <div class="empty" id="emptySheet">
-          <strong>Nothing scheduled yet.</strong>
-          <span>Add a scene or cast member to start building the day.</span>
-        </div>
-      </div>
+        <footer class="sheet-foot">
+          <span class="sheet-footer-brand"><span class="sheet-brand-mark" aria-hidden="true"><img src="assets/takeiteasy-logo.png" alt=""></span> takeiteasy</span>
+          <span>Made for the moments between action &amp; wrap.</span>
+        </footer>
+      </article>
+    </main>
 
-      <footer class="sheet-foot">
-        <span>Shoot day</span>
-        <span>Call sheet</span>
-      </footer>
-    </article>
-  </main>
-
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
 
   <script src="core.js"></script>
   <script src="app.js"></script>

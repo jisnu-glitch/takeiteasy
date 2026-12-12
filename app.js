@@ -38,6 +38,16 @@
     toastTimer = setTimeout(() => { els.toast.hidden = true; }, 3600);
   }
 
+  function revealApp() {
+    const splash = document.getElementById("splashScreen");
+    const shell = document.getElementById("appShell");
+    window.setTimeout(() => {
+      shell.hidden = false;
+      splash.classList.add("is-exiting");
+      window.setTimeout(() => { splash.hidden = true; }, 420);
+    }, 1000);
+  }
+
   function setEditing(next) {
     if (viewer) return;
     editing = next;
@@ -172,10 +182,12 @@
 
   async function share() {
     const url = shareUrl();
-    const title = state.shoot.date ? "Call sheet — " + formatDate(state.shoot.date) : "Call sheet";
+    const title = state.shoot.productionTitle
+      ? state.shoot.productionTitle + " — Call sheet"
+      : "takeiteasy — Call sheet";
     if (navigator.share) {
       try {
-        await navigator.share({ title, text: "Shoot day call sheet", url });
+        await navigator.share({ title, text: "A takeiteasy call sheet", url });
         return;
       } catch (error) {
         if (error && error.name === "AbortError") return;
@@ -236,6 +248,7 @@
       show("That share link is invalid. Showing your saved sheet.");
       try { history.replaceState(null, "", location.pathname + location.search); } catch { /* file:// */ }
     }
+    revealApp();
   }
 
   init();

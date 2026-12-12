@@ -1,6 +1,6 @@
-# Call Sheet
+# takeiteasy
 
-A tiny, phone-friendly call sheet for a film shoot. One editor can plan the day; everyone else can open a read-only shared link.
+A calm, phone-friendly call sheet for a film shoot. One editor can plan the day; everyone else can open a read-only shared link.
 
 The app is plain HTML, CSS and JavaScript. There is no build step, backend or database.
 
@@ -14,7 +14,7 @@ The app is plain HTML, CSS and JavaScript. There is no build step, backend or da
 - Share the whole sheet as a URL, with no server involved.
 - Open shared links in read-only viewer mode.
 - Print a clean black-and-white sheet.
-- Use a clean white-and-yellow theme in the browser and in print.
+- Use a warm coral, mint and navy visual system in the browser and in print.
 
 ## Files
 
@@ -22,6 +22,8 @@ The app is plain HTML, CSS and JavaScript. There is no build step, backend or da
 .
 ├── index.html
 ├── styles.css
+├── assets/
+│   └── takeiteasy-logo.png
 ├── core.js            # pure parsers, sorting, validation and hash encoding
 ├── app.js             # DOM, rendering, storage and events
 ├── tests/core.test.js
