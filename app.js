@@ -3,9 +3,9 @@
   const { normTime, parseScenes, buildGroups, formatTime, formatDate, sanitizeState, newId, encodeState, decodeState } = window.CallSheetCore;
   const KEY = "callsheet.v1";
   const els = Object.fromEntries(
-    ("editor editBtn shareBtn printBtn viewBadge sheetDate sheetLocation sheetCall entryCount emptySheet " +
+    ("editor editBtn shareBtn printBtn viewBadge sheetTitle sheetDate sheetLocation sheetCall entryCount emptySheet " +
       "sheetColumns sheetSceneList sheetCastList sheetSceneCount sheetCastCount sheetSceneEmpty sheetCastEmpty " +
-      "shootDate shootLocation shootCall sceneForm sceneNumber sceneDescription sceneTime sceneList sceneCount " +
+      "shootTitle shootDate shootLocation shootCall sceneForm sceneNumber sceneDescription sceneTime sceneList sceneCount " +
       "castForm castName castCharacter castTime castList castCount pasteScenes importBtn toast")
       .split(" ")
       .map((id) => [id, document.getElementById(id)])
@@ -15,7 +15,7 @@
   const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ESCAPES[c]);
   const clip = (v, max) => String(v ?? "").trim().slice(0, max);
-  const hasContent = (s) => Boolean(s.shoot.date || s.shoot.location || s.shoot.callTime || s.scenes.length || s.cast.length);
+  const hasContent = (s) => Boolean(s.shoot.productionTitle || s.shoot.date || s.shoot.location || s.shoot.callTime || s.scenes.length || s.cast.length);
 
   function save() {
     if (viewer) return;
@@ -48,6 +48,7 @@
   }
 
   function syncForm() {
+    els.shootTitle.value = state.shoot.productionTitle;
     els.shootDate.value = state.shoot.date;
     els.shootLocation.value = state.shoot.location;
     els.shootCall.value = state.shoot.callTime;
@@ -88,6 +89,7 @@
 
   function renderSheet() {
     const filled = hasContent(state), groups = buildGroups(state);
+    els.sheetTitle.textContent = state.shoot.productionTitle || "Shoot day";
     els.sheetDate.textContent = formatDate(state.shoot.date);
     els.sheetLocation.textContent = state.shoot.location || "Location TBC";
     els.sheetCall.textContent = state.shoot.callTime ? formatTime(state.shoot.callTime) : "TBC";
@@ -192,6 +194,7 @@
     els.editBtn.onclick = () => setEditing(!editing);
     els.shareBtn.onclick = share;
     els.printBtn.onclick = () => window.print();
+    els.shootTitle.oninput = () => { state.shoot.productionTitle = clip(els.shootTitle.value, 120); save(); renderSheet(); };
     els.shootDate.oninput = () => { state.shoot.date = els.shootDate.value; save(); renderSheet(); };
     els.shootLocation.oninput = () => { state.shoot.location = clip(els.shootLocation.value, 120); save(); renderSheet(); };
     els.shootCall.oninput = () => {

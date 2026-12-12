@@ -79,7 +79,7 @@
   }
 
   function emptyState() {
-    return { version: 1, shoot: { date: "", location: "", callTime: "" }, scenes: [], cast: [] };
+    return { version: 1, shoot: { productionTitle: "", date: "", location: "", callTime: "" }, scenes: [], cast: [] };
   }
 
   let idSeq = 0;
@@ -107,6 +107,7 @@
     const clean = emptyState();
     if (!obj(raw)) return clean;
     const shoot = obj(raw.shoot) ? raw.shoot : {};
+    clean.shoot.productionTitle = txt(shoot.productionTitle, 120);
     if (typeof shoot.date === "string" && dateOk(shoot.date)) clean.shoot.date = shoot.date;
     clean.shoot.location = txt(shoot.location, 120);
     clean.shoot.callTime = normTime(shoot.callTime);

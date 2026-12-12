@@ -135,7 +135,13 @@ test("buildGroups keeps scenes and cast separate, each sorted chronologically", 
 
 test("sanitizeState checks types, ignores unknown fields and keeps valid ids", () => {
   const clean = sanitizeState({
-    shoot: { date: "2026-02-31", location: "  Unit   base ", callTime: "9:30am", extra: "drop" },
+    shoot: {
+      productionTitle: "  The   Last Take ",
+      date: "2026-02-31",
+      location: "  Unit   base ",
+      callTime: "9:30am",
+      extra: "drop"
+    },
     scenes: [
       { id: "scene-keep", number: "12", description: "  Kitchen  ", time: "bad", extra: "drop" },
       { id: "scene-keep", number: "13", description: "Duplicate id", time: "10am" },
@@ -147,6 +153,7 @@ test("sanitizeState checks types, ignores unknown fields and keeps valid ids", (
   });
 
   assert.equal(clean.shoot.date, "");
+  assert.equal(clean.shoot.productionTitle, "The Last Take");
   assert.equal(clean.shoot.location, "Unit base");
   assert.equal(clean.shoot.callTime, "09:30");
   assert.equal(clean.scenes.length, 2);
@@ -161,7 +168,12 @@ test("sanitizeState checks types, ignores unknown fields and keeps valid ids", (
 
 test("share encoding round-trips UTF-8 state and rejects junk", () => {
   const state = sanitizeState({
-    shoot: { date: "2026-10-05", location: "Café de la Paix, 東京", callTime: "9am" },
+    shoot: {
+      productionTitle: "  Café de la Paix  ",
+      date: "2026-10-05",
+      location: "Café de la Paix, 東京",
+      callTime: "9am"
+    },
     scenes: [{ id: "scene-a", number: "12A", description: "Héllo — 🎬", time: "9:30am" }],
     cast: [{ id: "cast-a", name: "Zoë", character: "Rin", time: "10am" }],
   });

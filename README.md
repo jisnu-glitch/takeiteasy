@@ -6,7 +6,7 @@ The app is plain HTML, CSS and JavaScript. There is no build step, backend or da
 
 ## What it does
 
-- Capture the shoot date, location and general call time.
+- Capture the movie/production title, shoot date, location and general call time.
 - Add and delete scenes and cast members.
 - See Scenes and Cast as two independent sections, each sorted chronologically. Untimed entries go last.
 - Print or save the same two-section layout as a clean black-and-white sheet.
