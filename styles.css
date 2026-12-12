@@ -1457,6 +1457,52 @@ textarea:focus {
   box-shadow: 0 12px 32px rgba(29, 41, 50, 0.2);
 }
 
+/* Nested cards keep the editor and final sheet calm without divider lines. */
+.shoot-form {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(238, 247, 243, 0.58);
+}
+
+.editor-block {
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 253, 250, 0.82);
+}
+
+.importer {
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(238, 247, 243, 0.42);
+}
+
+.sheet-body {
+  background: rgba(243, 240, 235, 0.42);
+}
+
+.sheet-columns {
+  gap: 14px;
+  border-top: 0;
+}
+
+.sheet-card,
+.sheet-card + .sheet-card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.sheet-card-head {
+  padding-bottom: 11px;
+}
+
 @media (max-width: 640px) {
   .appbar {
     padding-top: 18px;
@@ -1472,6 +1518,16 @@ textarea:focus {
 
   .sheet h1 {
     max-width: 14ch;
+  }
+
+  .shoot-form,
+  .editor-block,
+  .importer {
+    padding: 15px;
+  }
+
+  .sheet-columns {
+    gap: 12px;
   }
 
   .sheet-foot {
@@ -1567,19 +1623,27 @@ textarea:focus {
 
   .sheet-body {
     padding: 18px 0;
+    background: #fff !important;
   }
 
   .sheet-columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top-color: #000;
+    gap: 14px;
+    border-top: 0;
   }
 
   .sheet-card {
+    padding: 16px;
+    border: 1px solid #999;
+    border-radius: 0;
+    background: #fff;
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
   .sheet-card + .sheet-card {
+    padding: 16px;
+    border: 1px solid #999;
     border-left-color: #999;
   }
 
