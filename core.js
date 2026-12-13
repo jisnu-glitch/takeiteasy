@@ -7,8 +7,13 @@
 
   const obj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
   const txt = (v, max) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
+  const cleanSceneNumber = (value) => txt(value, 24).replace(/^scene\s*#?\s*/i, "");
+  const formatSceneNumber = (value) => {
+    const normalized = cleanSceneNumber(value);
+    return /^\d+$/.test(normalized) ? String(Number(normalized)).padStart(2, "0") : normalized;
+  };
   const sceneNumberKey = (value) => {
-    const normalized = txt(value, 24).replace(/^scene\s*#?\s*/i, "").toLowerCase();
+    const normalized = cleanSceneNumber(value).toLowerCase();
     return /^\d+$/.test(normalized) ? String(Number(normalized)) : normalized;
   };
   const pad = (n) => String(n).padStart(2, "0");
@@ -68,7 +73,7 @@
         else description = parts.slice(1).join(", ");
       } else if (parts.length === 2 && normTime(parts[1])) time = normTime(parts[1]);
       else [description, time] = [parts[1] || "", normTime(parts[2] || "")];
-      return { number, description: txt(description, 160), time };
+      return { number: formatSceneNumber(number), description: txt(description, 160), time };
     }).filter(Boolean);
   }
 
@@ -94,7 +99,7 @@
   function buildGroups(state) {
     const s = state || emptyState();
     return {
-      scenes: sortEntries(s.scenes.map((x) => ({ id: "scene-" + x.id, type: "scene", title: "Scene " + x.number, detail: x.description, time: x.time }))),
+      scenes: sortEntries(s.scenes.map((x) => ({ id: "scene-" + x.id, type: "scene", title: "Scene " + formatSceneNumber(x.number), detail: x.description, time: x.time }))),
       cast: sortEntries(s.cast.map((x) => ({ id: "cast-" + x.id, type: "cast", title: x.name, detail: x.character ? "as " + x.character : "", time: x.time }))),
     };
   }
@@ -125,7 +130,7 @@
     };
     if (Array.isArray(raw.scenes)) raw.scenes.slice(0, 150).forEach((x) => {
       if (!obj(x)) return;
-      const number = txt(x.number, 24).replace(/^scene\s*#?\s*/i, ""), numberKey = sceneNumberKey(number);
+      const number = formatSceneNumber(x.number), numberKey = sceneNumberKey(number);
       if (!number || sceneNumbers.has(numberKey)) return;
       sceneNumbers.add(numberKey);
       clean.scenes.push({ id: readId(x.id, "scene"), number, description: txt(x.description, 160), time: normTime(x.time) });
@@ -155,5 +160,5 @@
     } catch { return null; }
   }
 
-  return { normTime, formatTime, formatDate, parseScenes, sortEntries, buildGroups, buildEntries, sanitizeState, emptyState, newId, encodeState, decodeState, sceneNumberKey };
+  return { normTime, formatTime, formatDate, formatSceneNumber, parseScenes, sortEntries, buildGroups, buildEntries, sanitizeState, emptyState, newId, encodeState, decodeState, sceneNumberKey };
 });

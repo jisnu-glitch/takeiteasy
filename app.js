@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const { normTime, parseScenes, buildGroups, formatTime, formatDate, sanitizeState, newId, encodeState, decodeState, sceneNumberKey } = window.CallSheetCore;
+  const { normTime, parseScenes, buildGroups, formatTime, formatDate, formatSceneNumber, sanitizeState, newId, encodeState, decodeState, sceneNumberKey } = window.CallSheetCore;
   const KEY = "callsheet.v1";
   const els = Object.fromEntries(
     ("editor editBtn shareBtn printBtn viewBadge sheetTitle sheetDate sheetLocation sheetCall entryCount emptySheet " +
@@ -73,7 +73,7 @@
 
   function renderLists() {
     els.sceneList.innerHTML = state.scenes.length
-      ? state.scenes.map((s) => editRow(`Scene ${s.number}`, [s.description || "No description", s.time ? formatTime(s.time) : "Time TBC"], "delete-scene", s.id, `Delete scene ${s.number}`)).join("")
+      ? state.scenes.map((s) => editRow(`Scene ${formatSceneNumber(s.number)}`, [s.description || "No description", s.time ? formatTime(s.time) : "Time TBC"], "delete-scene", s.id, `Delete scene ${formatSceneNumber(s.number)}`)).join("")
       : '<li class="edit-empty">No scenes yet.</li>';
     els.castList.innerHTML = state.cast.length
       ? state.cast.map((p) => editRow(p.name, [p.character ? "as " + p.character : "Character TBC", p.time ? formatTime(p.time) : "Time TBC"], "delete-cast", p.id, `Delete ${p.name}`)).join("")
@@ -130,7 +130,7 @@
 
   function addScene(event) {
     event.preventDefault();
-    const number = clip(els.sceneNumber.value, 24), time = validTime(els.sceneTime.value);
+    const number = formatSceneNumber(clip(els.sceneNumber.value, 24)), time = validTime(els.sceneTime.value);
     if (!number) return show("Add a scene number."), els.sceneNumber.focus();
     if (hasSceneNumber(number)) {
       show(`Scene ${number} is already on the sheet.`);

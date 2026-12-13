@@ -72,6 +72,9 @@ test("parseScenes keeps commas that belong to a description", () => {
   assert.deepEqual(parseScenes("Scene 21 | Scene prefix stripped"), [
     { number: "21", description: "Scene prefix stripped", time: "" },
   ]);
+  assert.deepEqual(parseScenes("Scene 02 | Second scene"), [
+    { number: "02", description: "Second scene", time: "" },
+  ]);
   assert.deepEqual(parseScenes(""), []);
 });
 
