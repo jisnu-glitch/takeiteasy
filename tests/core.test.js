@@ -166,6 +166,19 @@ test("sanitizeState checks types, ignores unknown fields and keeps valid ids", (
   assert.equal(clean.scenes[0].extra, undefined);
 });
 
+test("sanitizeState removes duplicate scene numbers case-insensitively", () => {
+  const clean = sanitizeState({
+    scenes: [
+      { id: "scene-a", number: "12", description: "First version" },
+      { id: "scene-b", number: " Scene #12 ", description: "Duplicate version" },
+      { id: "scene-c", number: "12A", description: "Different scene" },
+    ],
+    cast: [],
+  });
+
+  assert.deepEqual(clean.scenes.map((scene) => scene.number), ["12", "12A"]);
+});
+
 test("share encoding round-trips UTF-8 state and rejects junk", () => {
   const state = sanitizeState({
     shoot: {

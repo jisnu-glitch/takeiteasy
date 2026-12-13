@@ -112,6 +112,7 @@
     clean.shoot.location = txt(shoot.location, 120);
     clean.shoot.callTime = normTime(shoot.callTime);
     const used = new Set();
+    const sceneNumbers = new Set();
     const readId = (value, prefix) => {
       const base = typeof value === "string" && /^[a-z0-9][a-z0-9-]{0,79}$/i.test(value) ? value : newId(prefix);
       const id = used.has(base) ? newId(prefix) : base;
@@ -119,8 +120,11 @@
       return id;
     };
     if (Array.isArray(raw.scenes)) raw.scenes.slice(0, 150).forEach((x) => {
-      if (!obj(x) || !txt(x.number, 24)) return;
-      clean.scenes.push({ id: readId(x.id, "scene"), number: txt(x.number, 24), description: txt(x.description, 160), time: normTime(x.time) });
+      if (!obj(x)) return;
+      const number = txt(x.number, 24).replace(/^scene\s*#?\s*/i, ""), numberKey = number.toLowerCase();
+      if (!number || sceneNumbers.has(numberKey)) return;
+      sceneNumbers.add(numberKey);
+      clean.scenes.push({ id: readId(x.id, "scene"), number, description: txt(x.description, 160), time: normTime(x.time) });
     });
     if (Array.isArray(raw.cast)) raw.cast.slice(0, 150).forEach((x) => {
       if (!obj(x) || !txt(x.name, 80)) return;

@@ -16,6 +16,11 @@
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ESCAPES[c]);
   const clip = (v, max) => String(v ?? "").trim().slice(0, max);
   const hasContent = (s) => Boolean(s.shoot.productionTitle || s.shoot.date || s.shoot.location || s.shoot.callTime || s.scenes.length || s.cast.length);
+  const sceneNumberKey = (number) => String(number ?? "")
+    .replace(/^scene\s*#?\s*/i, "")
+    .trim()
+    .toLowerCase();
+  const hasSceneNumber = (number) => state.scenes.some((scene) => sceneNumberKey(scene.number) === sceneNumberKey(number));
 
   function save() {
     if (viewer) return;
@@ -131,9 +136,7 @@
     event.preventDefault();
     const number = clip(els.sceneNumber.value, 24), time = validTime(els.sceneTime.value);
     if (!number) return show("Add a scene number."), els.sceneNumber.focus();
-    if (state.scenes.some((scene) =>
-      scene.number.toLowerCase() === number.toLowerCase()
-    )) {
+    if (hasSceneNumber(number)) {
       show(`Scene ${number} is already on the sheet.`);
       els.sceneNumber.focus();
       return;
@@ -181,10 +184,19 @@
   function importSceneList() {
     const rows = parseScenes(els.pasteScenes.value);
     if (!rows.length) return show("No scenes found. Try 12 | Kitchen | 9:30am.");
-    rows.forEach((row) => state.scenes.push({ ...row, id: newId("scene") }));
+    const seen = new Set(state.scenes.map((scene) => sceneNumberKey(scene.number)));
+    const uniqueRows = rows.filter((row) => {
+      const key = sceneNumberKey(row.number);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+    if (!uniqueRows.length) return show("Those scene numbers are already on the sheet.");
+    uniqueRows.forEach((row) => state.scenes.push({ ...row, id: newId("scene") }));
     els.pasteScenes.value = "";
     refresh();
-    show(`${rows.length} scene${rows.length === 1 ? "" : "s"} imported.`);
+    const skipped = rows.length - uniqueRows.length;
+    show(`${uniqueRows.length} scene${uniqueRows.length === 1 ? "" : "s"} imported${skipped ? `; ${skipped} duplicate${skipped === 1 ? "" : "s"} skipped.` : "."}`);
   }
 
   async function share() {
