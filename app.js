@@ -131,6 +131,13 @@
     event.preventDefault();
     const number = clip(els.sceneNumber.value, 24), time = validTime(els.sceneTime.value);
     if (!number) return show("Add a scene number."), els.sceneNumber.focus();
+    if (state.scenes.some((scene) =>
+      scene.number.toLowerCase() === number.toLowerCase()
+    )) {
+      show(`Scene ${number} is already on the sheet.`);
+      els.sceneNumber.focus();
+      return;
+    }
     if (time === null) return els.sceneTime.focus();
     state.scenes.push({ id: newId("scene"), number, description: clip(els.sceneDescription.value, 160), time });
     els.sceneForm.reset();
