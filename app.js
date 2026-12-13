@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const { normTime, parseScenes, buildGroups, formatTime, formatDate, sanitizeState, newId, encodeState, decodeState } = window.CallSheetCore;
+  const { normTime, parseScenes, buildGroups, formatTime, formatDate, sanitizeState, newId, encodeState, decodeState, sceneNumberKey } = window.CallSheetCore;
   const KEY = "callsheet.v1";
   const els = Object.fromEntries(
     ("editor editBtn shareBtn printBtn viewBadge sheetTitle sheetDate sheetLocation sheetCall entryCount emptySheet " +
@@ -16,10 +16,6 @@
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ESCAPES[c]);
   const clip = (v, max) => String(v ?? "").trim().slice(0, max);
   const hasContent = (s) => Boolean(s.shoot.productionTitle || s.shoot.date || s.shoot.location || s.shoot.callTime || s.scenes.length || s.cast.length);
-  const sceneNumberKey = (number) => String(number ?? "")
-    .replace(/^scene\s*#?\s*/i, "")
-    .trim()
-    .toLowerCase();
   const hasSceneNumber = (number) => state.scenes.some((scene) => sceneNumberKey(scene.number) === sceneNumberKey(number));
 
   function save() {

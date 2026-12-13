@@ -7,6 +7,10 @@
 
   const obj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
   const txt = (v, max) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
+  const sceneNumberKey = (value) => {
+    const normalized = txt(value, 24).replace(/^scene\s*#?\s*/i, "").toLowerCase();
+    return /^\d+$/.test(normalized) ? String(Number(normalized)) : normalized;
+  };
   const pad = (n) => String(n).padStart(2, "0");
   const dateOk = (v) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
@@ -121,7 +125,7 @@
     };
     if (Array.isArray(raw.scenes)) raw.scenes.slice(0, 150).forEach((x) => {
       if (!obj(x)) return;
-      const number = txt(x.number, 24).replace(/^scene\s*#?\s*/i, ""), numberKey = number.toLowerCase();
+      const number = txt(x.number, 24).replace(/^scene\s*#?\s*/i, ""), numberKey = sceneNumberKey(number);
       if (!number || sceneNumbers.has(numberKey)) return;
       sceneNumbers.add(numberKey);
       clean.scenes.push({ id: readId(x.id, "scene"), number, description: txt(x.description, 160), time: normTime(x.time) });
@@ -151,5 +155,5 @@
     } catch { return null; }
   }
 
-  return { normTime, formatTime, formatDate, parseScenes, sortEntries, buildGroups, buildEntries, sanitizeState, emptyState, newId, encodeState, decodeState };
+  return { normTime, formatTime, formatDate, parseScenes, sortEntries, buildGroups, buildEntries, sanitizeState, emptyState, newId, encodeState, decodeState, sceneNumberKey };
 });

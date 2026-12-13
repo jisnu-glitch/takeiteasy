@@ -170,7 +170,7 @@ test("sanitizeState removes duplicate scene numbers case-insensitively", () => {
   const clean = sanitizeState({
     scenes: [
       { id: "scene-a", number: "12", description: "First version" },
-      { id: "scene-b", number: " Scene #12 ", description: "Duplicate version" },
+      { id: "scene-b", number: " Scene #012 ", description: "Duplicate version" },
       { id: "scene-c", number: "12A", description: "Different scene" },
     ],
     cast: [],
