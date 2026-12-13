@@ -10,6 +10,7 @@ The app is plain HTML, CSS and JavaScript. There is no build step, backend or da
 - Add and delete scenes and cast members.
 - See Scenes and Cast as two independent sections, each sorted chronologically. Untimed entries go last.
 - Print or save the same two-section layout as a clean black-and-white sheet.
+- Long call sheets automatically continue across multiple PDF pages when printed.
 - Paste a scene list such as `12 | Kitchen argument | 9:30am` (pipes, tabs or commas).
 - Share the whole sheet as a URL, with no server involved.
 - Open shared links in read-only viewer mode.
@@ -100,6 +101,10 @@ Sharing uses:
 3. a `prompt()` with the link as the final fallback.
 
 Opening a link with `#s=...` enters read-only viewer mode: the editor, Edit and Share controls are hidden, and a **View only** label is shown. Decoded data is type-checked, sanitized, and rebuilt into a clean state; unknown fields are ignored. An invalid or corrupted hash falls back to normal editor mode.
+
+## Printing and multi-page PDFs
+
+Use **Print / save PDF** and choose **Save as PDF** in the browser's print dialog. The browser automatically creates additional pages when the scenes or cast list becomes longer than one page. Individual entries are kept together where possible, while Scenes and Cast remain separate sections.
 
 ## Known limits
 
